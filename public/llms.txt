@@ -8,7 +8,8 @@ Especializado em desenvolvimento full-stack e IA generativa: de APIs serverless 
 
 ## Projetos principais
 
-- **Certara** (certara.app) — Plataforma SaaS de preparação para certificações AWS com pipeline RAG, 13 Lambdas Python, Stripe e Cognito.
+- **Shadow** (useshadowai.com) — Copiloto de IA para reuniões e treino de entrevista no Windows: app Tauri 2 + Rust com transcrição em tempo real (OpenAI Realtime), respostas a partir das notas do usuário, servidor Node + Postgres e pagamentos via Paddle.
+- **Certara** (certara.com.br) — Plataforma SaaS de preparação para certificações AWS com pipeline RAG, 13 Lambdas Python, Stripe e Cognito.
 - **Certara Agent** — Assistente de estudos agentic com LangGraph, RAG via Qdrant e AWS SAM.
 - **EduTrack** — LMS com três perfis de acesso, emissão automática de certificados em PDF com QR code e deploy Vercel + Railway.
 - **Moldz3D** (moldz3d.com.br) — E-commerce de impressão 3D com checkout nativo Pix/boleto/cartão, MercadoPago, visual editorial e SEO técnico (JSON-LD, pré-render, blog).
@@ -19,7 +20,8 @@ Especializado em desenvolvimento full-stack e IA generativa: de APIs serverless 
 - **Frontend:** React 18, TypeScript, Vite, Framer Motion, Tailwind CSS
 - **Backend:** Node.js, FastAPI, Python, Prisma, PostgreSQL, MongoDB
 - **Cloud & IA:** AWS Lambda, SAM, Cognito, LangGraph, LangChain, RAG, Qdrant, OpenAI API
-- **Infra:** Docker, Railway, Vercel, Netlify, Stripe, MercadoPago
+- **Desktop:** Tauri 2, Rust
+- **Infra:** Docker, Railway, Vercel, Netlify, Cloudflare Pages, Stripe, MercadoPago, Paddle
 
 ## Contato
 

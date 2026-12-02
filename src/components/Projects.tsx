@@ -175,9 +175,11 @@ export default function Projects() {
             </div>
           </a>
 
-          {/* Cards 2â€“5: 2Ã—2 grid */}
+          {/* Cards 2+: grid de 2 colunas (o último ocupa a largura toda se sobrar sozinho) */}
           <div className="proj-secondary-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginTop: 36 }}>
-            {rest.map(p => (
+            {rest.map((p, i) => {
+              const wide = rest.length % 2 === 1 && i === rest.length - 1;
+              return (
               <a
                 key={p.n}
                 data-reveal=""
@@ -186,9 +188,9 @@ export default function Projects() {
                 data-card=""
                 target="_blank"
                 rel="noopener"
-                style={{ display: 'flex', flexDirection: 'column', gap: 14, color: 'inherit' }}
+                style={{ display: 'flex', flexDirection: 'column', gap: 14, color: 'inherit', gridColumn: wide ? '1 / -1' : undefined }}
               >
-                <div style={{ aspectRatio: '4/3' }}>
+                <div className={wide ? 'proj-wide-media' : undefined} style={{ aspectRatio: wide ? '16/8' : '4/3' }}>
                   <CardMedia
                     poster={p.img}
                     videoSrc={p.video ?? ''}
@@ -209,7 +211,8 @@ export default function Projects() {
                   <p style={{ margin: 0, fontSize: 17, lineHeight: 1.35, letterSpacing: '-0.015em', color: '#7b7a7c' }}>{p.desc}</p>
                 </div>
               </a>
-            ))}
+            );
+            })}
           </div>
 
           <a
