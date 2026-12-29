@@ -27,8 +27,6 @@ a:hover { color: var(--ember); }
 summary::-webkit-details-marker { display: none; }
 summary { list-style: none; transition: color 200ms ease; }
 
-@keyframes portraitIn { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
-
 /* Scroll-reveal: shared by Process cards, Project cards, Services rows,
    the Sobre availability line, and the Footer CTA. Toggled by useReveal().
    Opacity only: clip-path/transform would clip the element to zero visible
@@ -69,16 +67,6 @@ button, a[data-cta] { transition: transform 160ms var(--ease-out), color 200ms e
 .contact-input:focus { border-color: var(--ember) !important; background: #fff !important; }
 .contact-input::placeholder { color: #a2a2a2; }
 
-.sobre-dropcap::first-letter {
-  float: left;
-  font-family: var(--grot);
-  font-weight: 700;
-  font-size: 3.4em;
-  line-height: 0.82;
-  padding: 4px 8px 0 0;
-  color: #161616;
-}
-
 .magnetic-cta svg { transition: transform 220ms var(--ease-out); }
 .magnetic-cta:hover svg { transform: translateX(3px); }
 .magnetic-cta:hover { box-shadow: 0 6px 18px rgba(22,22,22,0.22); }
@@ -92,81 +80,6 @@ button, a[data-cta] { transition: transform 160ms var(--ease-out), color 200ms e
   details[open] summary [data-chevron] { transform: rotate(45deg); }
   .nav-indicator { transition: opacity 200ms ease !important; }
   .lang-thumb { transition: none !important; }
-}
-
-/* Profile / tilt card */
-[data-pc-wrap] {
-  --card-opacity: 0; --pointer-x: 50%; --pointer-y: 50%;
-  --pointer-from-left: 0.5; --pointer-from-top: 0.5; --pointer-from-center: 0;
-  --background-x: 50%; --background-y: 50%; --rotate-x: 0deg; --rotate-y: 0deg;
-  --sp-1: hsl(2,100%,73%); --sp-2: hsl(53,100%,69%); --sp-3: hsl(93,100%,69%);
-  --sp-4: hsl(176,100%,76%); --sp-5: hsl(228,100%,74%); --sp-6: hsl(283,100%,73%);
-}
-[data-pc-wrap].active { --card-opacity: 1; }
-[data-pc-behind] {
-  position: absolute; inset: 6% 4%; z-index: 0; pointer-events: none;
-  background: radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(125,190,255,0.62) 0%, transparent 55%);
-  filter: blur(46px) saturate(1.05);
-  opacity: calc(0.45 * var(--card-opacity));
-  transition: opacity 220ms ease;
-}
-[data-pc-card] {
-  position: relative; display: grid; aspect-ratio: 0.72; border-radius: 30px; overflow: hidden; background: #0b0b10;
-  transform: translateZ(0) rotateX(0deg) rotateY(0deg);
-  transition: transform 900ms var(--ease-out);
-  box-shadow: rgba(22,22,22,0.3) calc((var(--pointer-from-left) * 16px) - 5px) calc((var(--pointer-from-top) * 24px) - 7px) 30px -14px;
-  backface-visibility: hidden;
-}
-[data-pc-card] > * { grid-area: 1 / -1; border-radius: 30px; }
-[data-pc-inside] { background-image: linear-gradient(145deg,#60496e8c 0%,#71C4FF44 100%); background-color: #0b0b10; }
-[data-pc-avatar] { position: relative; overflow: hidden; z-index: 2; }
-[data-pc-avatar] img {
-  position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; max-width: none;
-  transform-origin: 50% 100%;
-  transform: translateX(calc((var(--pointer-from-left) - 0.5) * 8px)) scaleY(calc(1 + (var(--pointer-from-top) - 0.5) * 0.02));
-  transition: transform 120ms var(--ease-out);
-}
-[data-pc-text] {
-  z-index: 5; pointer-events: none; text-align: center; padding: 30px 22px 0;
-  transform: translate3d(calc(var(--pointer-from-left) * -7px + 3.5px), calc(var(--pointer-from-top) * -7px + 3.5px), 0);
-  mix-blend-mode: luminosity; align-self: start;
-}
-[data-pc-text] h3 {
-  margin: 0; font-weight: 600; font-size: clamp(26px,3.2vw,44px); line-height: 1; letter-spacing: -0.03em;
-  background-image: linear-gradient(to bottom,#fff,#6f6fbe); background-size: 1em 1.5em;
-  background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-}
-[data-pc-text] p {
-  margin: 10px 0 0; font-weight: 600; font-size: 14px; letter-spacing: -0.01em;
-  background-image: linear-gradient(to bottom,#fff,#4a4ac0); background-size: 1em 1.5em;
-  background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-}
-[data-pc-wrap].active [data-pc-card] { transition: none; transform: translateZ(0) rotateX(var(--rotate-y)) rotateY(var(--rotate-x)); }
-[data-pc-wrap].entering [data-pc-card] { transition: transform 180ms var(--ease-out); }
-[data-pc-shine] {
-  z-index: 3; pointer-events: none; mix-blend-mode: color-dodge;
-  opacity: calc(0.07 + 0.3 * var(--card-opacity));
-  transition: opacity 250ms ease;
-  background-image:
-    repeating-linear-gradient(0deg, var(--sp-1) 5%, var(--sp-2) 10%, var(--sp-3) 15%, var(--sp-4) 20%, var(--sp-5) 25%, var(--sp-6) 30%, var(--sp-1) 35%),
-    repeating-linear-gradient(-45deg, #0e152e 0%, hsl(180,10%,60%) 3.8%, hsl(180,29%,66%) 4.5%, hsl(180,10%,60%) 5.2%, #0e152e 10%, #0e152e 12%),
-    radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y), rgba(255,255,255,0.3) 12%, rgba(0,0,0,0.28) 120%);
-  background-position: 0 var(--background-y), var(--background-x) var(--background-y), center;
-  background-size: 500% 500%, 300% 300%, 200% 200%;
-  background-blend-mode: color, hard-light;
-  -webkit-mask-image: repeating-linear-gradient(112deg, #000 0 1px, transparent 1px 9px);
-  mask-image: repeating-linear-gradient(112deg, #000 0 1px, transparent 1px 9px);
-  filter: brightness(0.92) contrast(1.35) saturate(0.5);
-}
-[data-pc-glare] {
-  z-index: 4; pointer-events: none; mix-blend-mode: overlay;
-  opacity: calc(0.22 + 0.5 * var(--card-opacity));
-  transition: opacity 250ms ease;
-  background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y), hsl(248,25%,80%) 12%, hsla(207,40%,30%,0.8) 90%);
-  filter: brightness(0.92) contrast(1.15);
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-pc-wrap].active [data-pc-card] { transform: none; }
 }
 
 /* Project grid focus, wipe and cursor */
@@ -300,26 +213,67 @@ button, a[data-cta] { transition: transform 160ms var(--ease-out), color 200ms e
 }
 
 /* ── Sobre ───────────────────────────────────────────────────────────────── */
-@media (max-width: 768px) {
-  #sobre { padding-top: 80px !important; }
-  .sobre-grid {
-    grid-template-columns: 1fr !important;
-    grid-template-rows: auto !important;
-    gap: 32px !important;
-  }
-  .sobre-grid > div {
-    grid-column: auto !important;
-    grid-row: auto !important;
-  }
-  .sobre-card-col { width: 100%; max-width: 340px; margin: 0 auto; }
-  /* The ghost word's tight line-height (0.72) plus its negative bottom
-     margin are tuned for how much room desktop's own layout leaves below
-     it, on a mobile-width section the same numbers push the glyphs past
-     the section's own (overflow:hidden) bottom edge, chopping "SOBRE"
-     mid-letter right where the next section starts. Loosening both just
-     for mobile gives the full glyph height room to render before that
-     edge, without touching the desktop-tuned values at all. */
-  .sobre-ghost { line-height: 0.85 !important; margin-bottom: -6px !important; }
+.sobre {
+  position: relative; overflow: hidden; background: #f8f8f8;
+  touch-action: pan-y;
+}
+.sobre-stage {
+  min-height: 100vh; min-height: 100svh;
+  padding: clamp(64px, 11vh, 120px) clamp(24px, 5vw, 128px) clamp(20px, 3.4vh, 40px);
+  display: grid; column-gap: clamp(32px, 4vw, 80px); row-gap: clamp(20px, 3.6vh, 44px);
+  grid-template: 'main badge' 1fr 'facts facts' auto / minmax(0, 1.25fr) minmax(0, 1fr);
+}
+.sobre-main { grid-area: main; align-self: center; display: flex; flex-direction: column; gap: clamp(18px, 3.2vh, 44px); }
+.sobre-heading {
+  margin: 0; max-width: 15em; color: #3c3a3e; text-wrap: pretty;
+  font-size: clamp(38px, min(5vw, 8.4vh, 14vh - 48px), 112px); line-height: 0.94; letter-spacing: -0.055em;
+}
+.sobre-lede { display: flex; gap: 18px; }
+.sobre-lede > span { width: 3px; background: var(--ember); flex-shrink: 0; border-radius: 2px; }
+.sobre-lede > p {
+  margin: 0; max-width: 34em; font-weight: 600; color: #3c3a3e;
+  font-size: clamp(18px, min(1.5vw, 2.8vh), 26px); line-height: 1.35; letter-spacing: -0.02em;
+}
+.sobre-bio { display: flex; flex-direction: column; gap: 24px; }
+.sobre-bio > p { margin: 0; max-width: 36em; font-size: clamp(16px, 1.1vw, 19px); line-height: 1.4; letter-spacing: -0.02em; color: #7b7a7c; }
+.sobre-cv {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: fit-content;
+  background: #161616; color: #fff; border-radius: 10px; padding: 13px 22px;
+  font-family: var(--mono); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: -0.01em;
+}
+.sobre-cv:hover { color: #fff; }
+
+/* O canvas cobre a seção inteira para o crachá balançar sem cortar */
+.sobre-badge-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2;
+  pointer-events: none;
+}
+.sobre-badge-slot { grid-area: badge; position: relative; min-height: 380px; display: grid; place-items: center; }
+.sobre-badge-slot > img {
+  position: absolute; top: 58.5%; left: 50%; height: 72%; max-width: 72%; object-fit: contain;
+  transform: translate(-50%, -50%); border-radius: 18px;
+}
+
+.sobre-facts { grid-area: facts; margin: 0; display: flex; gap: 24px clamp(20px, 2.5vw, 48px); justify-content: space-between; border-top: 1px solid #dedce1; padding-top: 20px; }
+.sobre-facts > div { min-width: 0; }
+.sobre-facts dt { font-family: var(--mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: -0.01em; color: #7b7a7c; margin-bottom: 8px; }
+.sobre-facts dd { margin: 0; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.35; color: #161616; }
+
+.sobre-ghost {
+  margin: 32px 0 -14px; text-align: center; color: #fff; -webkit-text-stroke: 3px #3c3a3e;
+  font-family: var(--disp); font-size: clamp(72px, 21vw, 310px); line-height: 0.72; letter-spacing: -0.02em;
+  white-space: nowrap; text-transform: uppercase; user-select: none; will-change: transform;
+}
+
+@media (max-width: 900px) {
+  /* no celular o crachá vem primeiro, para o cordão não passar por cima do texto */
+  .sobre-stage { grid-template: 'badge' auto 'main' auto 'facts' auto / minmax(0, 1fr); padding: 0 24px 36px; row-gap: 36px; }
+  .sobre-badge-slot { height: min(78svh, 620px); min-height: 0; }
+  .sobre-facts { flex-direction: column; gap: 0; padding-top: 0; }
+  .sobre-facts > div { display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid #dedce1; }
+  .sobre-facts dt { flex: 0 0 92px; margin: 3px 0 0; }
+  /* altura de linha maior para "SOBRE" não ser cortado na borda da seção */
+  .sobre-ghost { line-height: 0.85; margin-bottom: -6px; }
 }
 
 /* ── Projects ────────────────────────────────────────────────────────────── */
