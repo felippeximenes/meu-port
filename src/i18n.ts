@@ -41,7 +41,12 @@ const T = {
   projects: {
     label:    { pt: 'O que já construí',    en: "What I've built" },
     heading:  { pt: 'Projetos em destaque', en: 'Featured projects' },
-    viewCase: { pt: 'Ver case ↗',           en: 'View case ↗' },
+    count:    { pt: 'projetos',             en: 'projects' },
+    open:     { pt: 'Ver projeto ↗',        en: 'View project ↗' },
+    details:  { pt: 'Ver detalhes',         en: 'View details' },
+    close:    { pt: 'Fechar',               en: 'Close' },
+    screen:   { pt: 'Tela do projeto',      en: 'Screenshot of' },
+    ghost:    { pt: 'Projetos',             en: 'Projects' },
     viewAll:  { pt: 'Todos os projetos ↗',  en: 'All projects ↗' },
   },
   services: {
@@ -93,7 +98,7 @@ export function useT() {
       factLanguages: p(T.sobre.factLanguages), factBase: p(T.sobre.factBase),
       downloadCV: p(T.sobre.downloadCV), city: p(T.sobre.city),
     },
-    projects:   { label: p(T.projects.label), heading: p(T.projects.heading), viewCase: p(T.projects.viewCase), viewAll: p(T.projects.viewAll) },
+    projects:   { label: p(T.projects.label), heading: p(T.projects.heading), count: p(T.projects.count), open: p(T.projects.open), details: p(T.projects.details), close: p(T.projects.close), screen: p(T.projects.screen), ghost: p(T.projects.ghost), viewAll: p(T.projects.viewAll) },
     services:   { label: p(T.services.label), headingNormal: p(T.services.headingNormal), available: p(T.services.available) },
     experience: { label: p(T.experience.label), heading: p(T.experience.heading), current: p(T.experience.current) },
     footer:     {
