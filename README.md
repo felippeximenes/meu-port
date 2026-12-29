@@ -2,9 +2,9 @@
 
 # Felippe Ximenes · Portfolio
 
-Portfolio pessoal de desenvolvedor full-stack focado em engenharia de IA. Construído do zero em React + TypeScript, sem nenhum template ou UI kit: cada seção, animação e interação foi feita à mão, incluindo um efeito de scroll no Hero com compositing de vídeo em tempo real e um logo 3D reativo ao mouse no rodapé!!
+Portfolio pessoal de desenvolvedor full-stack focado em engenharia de IA. Construído do zero em React + TypeScript, sem nenhum template ou UI kit: cada seção, animação e interação foi feita à mão, incluindo um computador 3D no Hero com vídeo rodando na tela e um crachá 3D com física que dá para puxar com o mouse!!
 
-**[▸ ver o site no ar](https://meu-port-sooty.vercel.app/)**
+**[▸ ver o site no ar](https://www.felippeximenes.com/)**
 
 </div>
 
@@ -12,7 +12,7 @@ Portfolio pessoal de desenvolvedor full-stack focado em engenharia de IA. Constr
 
 ## Sobre o projeto
 
-Esse é o meu portfolio pessoal. Além de mostrar os projetos, ele também é uma vitrine de front-end na prática: scroll storytelling, compositing de vídeo via CSS, um modelo 3D construído a partir de um logo 2D, tudo em cima de React puro, sem framework de animação genérico segurando a mão.
+Esse é o meu portfolio pessoal. Além de mostrar os projetos, ele também é uma vitrine de front-end na prática: scroll storytelling, modelos 3D feitos no Blender, física e vídeo em tempo real no navegador, tudo em cima de React puro, sem framework de animação genérico segurando a mão.
 
 O site é bilíngue (PT/EN), 100% responsivo, e roda em produção na Vercel.
 
@@ -20,15 +20,12 @@ O site é bilíngue (PT/EN), 100% responsivo, e roda em produção na Vercel.
 
 <img src="docs/readme/hero-scroll.gif" alt="Efeito de scroll do Hero" width="760" />
 
-A primeira coisa que aparece no site é esse efeito: conforme o usuário rola a página, a câmera "entra" na cena de um monitor em cima de uma mesa, e a tela do monitor acende com uma prévia real de um dos projetos, como se fosse um vídeo tocando dentro da foto.
+A primeira coisa que aparece no site é um computador em cima de uma mesa. Conforme a página rola, a câmera dá a volta e se aproxima até a tela ficar de frente, com um motion dos projetos rodando dentro dela.
 
-Isso **não é um vídeo de fundo comum**. É um compositing feito em três camadas, sincronizadas quadro a quadro com o scroll:
-
-1. Uma sequência de 145 fotos (não um `.mp4`) do monitor sendo filmado com um zoom-in gradual, desenhadas quadro a quadro num `<canvas>` conforme o usuário rola. Isso permite "scrubar" a cena junto com o scroll sem depender de `video.currentTime`, que é lento e impreciso para esse tipo de sincronização.
-2. Um segundo vídeo real (a demo do projeto) é recortado e distorcido via CSS `matrix3d`, para se encaixar exatamente dentro da tela do monitor em cada quadro, mesmo com o monitor girando e mudando de tamanho por causa do zoom da câmera.
-3. Os dados de encaixe (os 4 cantos da tela, em cada um dos 145 quadros) vieram de uma gravação em fundo verde: eu trackeei manualmente o quadrilátero da tela quadro a quadro e uso essas coordenadas para calcular, em tempo real, a transformação `matrix3d` que projeta o vídeo dentro desse quadrilátero.
-
-Essa foi, de longe, a parte que mais deu trabalho do projeto inteiro. Ver a seção [Maiores desafios](#maiores-desafios) para os detalhes.
+1. O computador é um modelo 3D feito no Blender por script Python (`tools/computador/modelo.py`) e exportado em glTF, com 250 KB.
+2. O vídeo é a textura da tela no Three.js. Uma área clicável em HTML acompanha os quatro cantos da tela com `matrix3d`, e o clique abre o vídeo em tela cheia.
+3. O enquadramento não é fixo: a área livre entre o título e os textos é medida, e a distância da câmera é calculada para o computador caber ali. O mesmo código atende monitor, tablet e celular.
+4. O monitor gira de leve na articulação acompanhando o cursor.
 
 ## Destaques
 
@@ -48,6 +45,8 @@ O grid de projetos tem uma legenda "Ver case" que segue o cursor com um efeito m
 
 <img src="docs/readme/sobre.png" alt="Seção Sobre" width="760" />
 
+O crachá é outro modelo do Blender, pendurado num cordão com simulação de física própria (integração de Verlet). Passar o mouse empurra, segurar e arrastar puxa, clicar vira para o verso, e rolar a página balança o crachá. O canvas cobre a seção inteira, então ele se move sem ser cortado.
+
 ### Rodapé e formulário de contato
 
 <img src="docs/readme/footer.png" alt="Rodapé" width="760" />
@@ -58,16 +57,16 @@ Formulário de contato funcional (sem backend próprio, envia direto por um serv
 
 <img src="docs/readme/mobile-hero.png" alt="Hero no mobile" width="280" />
 
-O Hero mobile não é o mesmo efeito "encolhido": é uma segunda gravação, feita em retrato, com seu próprio tracking e sua própria curva de câmera, porque o efeito desktop simplesmente não se sustenta reduzido para uma tela vertical.
+No celular o Hero é a mesma cena 3D do desktop, com a câmera reenquadrada para a tela vertical. O computador fica sempre entre o título e os textos, sem cobrir nenhum dos dois.
 
 ## Stack
 
 | Categoria | Tecnologias |
 |---|---|
 | Core | React 18, TypeScript, Vite |
-| 3D | Three.js (`ExtrudeGeometry`, `WebGLRenderer`) |
+| 3D | Three.js, modelos glTF feitos no Blender (Python) |
 | Animação de scroll | GSAP + ScrollTrigger (timeline da seção Experience) |
-| Efeito do Hero | Canvas 2D + CSS `matrix3d` (homografia calculada à mão, sem lib) |
+| Física do crachá | Simulação de Verlet própria, sem lib |
 | i18n | Context de React feito na mão (PT/EN), sem biblioteca de i18n |
 | Observability | Vercel Analytics + Speed Insights |
 | Deploy | Vercel |
@@ -79,7 +78,7 @@ Sem Tailwind, sem styled-components, sem UI kit: os estilos são feitos com obje
 ```
 src/
 ├── components/
-│   ├── Hero.tsx           # efeito de scroll com corner-pin de vídeo (o mais complexo)
+│   ├── Hero.tsx, heroScene.ts   # computador 3D com vídeo na tela, câmera ligada ao scroll
 │   ├── LogoGL.tsx          # logo 3D interativa do rodapé (Three.js)
 │   ├── Nav.tsx, Footer.tsx, Preloader.tsx
 │   ├── SobreSection.tsx, Projects.tsx, Services.tsx
@@ -95,21 +94,18 @@ src/
 └── i18n.ts                 # todas as strings PT/EN do site
 
 public/
-├── hero-frames/             # 145 quadros do Hero desktop
-├── hero-frames-mobile/      # quadros do Hero mobile (gravação separada)
-├── quad_tracking.json       # cantos da tela trackeados, por quadro (desktop)
-├── quad_tracking_mobile.json
-└── video-case.mp4           # vídeo corner-pinado dentro da tela do monitor
+├── computador/              # modelo 3D do Hero
+├── cracha/                  # modelo 3D e artes do crachá
+└── video/                   # motion do Hero e previews dos projetos
 
-source-footage/              # (git-ignored) gravações originais em fundo verde,
-                              # usadas offline para gerar os quadros e o tracking
+tools/                       # scripts do Blender (computador, crachá e fogo)
 ```
 
 ## Maiores desafios
 
-**O encaixe do vídeo dentro da tela do monitor.** O quadrilátero da tela muda de posição, tamanho e ângulo em cada um dos 145 quadros, já que a câmera se move e dá zoom durante o scroll. Não dava pra usar uma margem de segurança fixa em porcentagem para esconder a borda do fundo verde: como o quadrilátero rastreado praticamente dobra de tamanho do início ao fim do scroll, uma margem percentual fica pequena demais no começo (deixa uma fresta verde visível) e grande demais no final (passa por cima da moldura física do monitor, escondendo-a). A solução foi converter a margem para um valor fixo em pixels *na escala de cada quadro*, recalculado a cada frame a partir da distância real entre os cantos rastreados e o centro, o que manteve a cobertura visualmente constante do primeiro ao último quadro. Cada ajuste nessa margem foi validado escrevendo scripts que abrem a página, calculam a posição exata do quadrilátero renderizado e verificam pixel a pixel se ainda existe algum resíduo de verde: a olho nu essa diferença de poucos pixels é praticamente impossível de flagrar de forma confiável.
+**Um computador só para todas as telas.** A primeira versão do Hero usava 337 fotos de um monitor filmado em fundo verde, com uma gravação para desktop e outra para celular, e o vídeo encaixado por cima quadro a quadro. Funcionava, mas eram duas cenas para manter e o encaixe exigia ajuste fino em cada formato. Trocar as fotos por um modelo 3D resolveu os dois problemas: existe uma cena só, e quem se adapta à tela é a câmera.
 
-**Duas versões completamente separadas para desktop e mobile.** Tentar espremer a gravação widescreen do desktop numa tela vertical simplesmente não funcionava, o enquadramento ficava errado e a "atuação" da câmera parecia forçada. A solução foi gravar uma segunda cena em retrato, com sua própria curva de câmera e seu próprio arquivo de tracking, em vez de tentar recortar ou adaptar a mesma fonte para os dois formatos.
+**Física que parece de verdade.** O crachá é formado por pontos ligados por distâncias fixas: duas fitas, um clipe e quatro cantos do cartão. O difícil foi acertar os detalhes, como a fita que só puxa e nunca empurra, a torção distribuída ao longo do cordão e a força que devolve o cartão para a frente sem travar o movimento.
 
 **Fazer o logo 3D parecer de marca, não um efeito genérico.** O requisito era: cor nunca pode mudar de tom (então nada de luz/sombra no material) e tem que ser volume real, não um truque 2D. Isso significou extrair a silhueta exata da logo (via canal alfa), transformar esse contorno num path vetorial fiel, inclusive o buraco interno do "F", e só então extrudar. No caminho, o primeiro ajuste de rotação era exagerado demais: em ângulos extremos do cursor a logo virava de perfil e ficava irreconhecível, foi preciso reduzir e testar especificamente os cantos mais extremos do hover antes de considerar pronto.
 
@@ -128,8 +124,6 @@ Build de produção:
 npm run build
 npm run preview
 ```
-
-> Os vídeos-fonte usados para gerar `public/hero-frames*` e os arquivos de tracking não fazem parte do repositório (ficam em `source-footage/`, fora do controle de versão). O site funciona normalmente com os quadros já extraídos que estão versionados em `public/`.
 
 ## Contato
 

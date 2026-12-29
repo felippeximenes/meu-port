@@ -38,7 +38,5 @@ skills-lock.json
 # Reference design (usado só localmente)
 novo/
 
-# Source footage (não versionado, só material de origem local — usado
-# offline para gerar os frames extraídos em public/hero-frames* e os
-# tracking JSON; nada aqui é servido pelo site)
+# Material de origem local, não versionado
 source-footage/
