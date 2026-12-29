@@ -413,3 +413,7 @@ button, a[data-cta] { transition: transform 160ms var(--ease-out), color 200ms e
     padding-right: 16px !important;
   }
 }
+
+/* Card com cena em loop: o vídeo do site aparece por cima só no hover */
+video[data-over-scene] { opacity: 0; transition: opacity 300ms ease; }
+a[data-card][data-hot] video[data-over-scene] { opacity: 1; }

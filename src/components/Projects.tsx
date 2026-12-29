@@ -1,4 +1,4 @@
-﻿import { useEffect } from 'react';
+﻿import { useEffect, useRef } from 'react';
 import { useLang } from '../contexts/LanguageContext';
 import { useT } from '../i18n';
 import { projects, GITHUB } from '../data';
@@ -89,13 +89,38 @@ function useProjectInteractions() {
   }, []);
 }
 
+const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 interface CardMediaProps {
   poster: string;
   videoSrc: string;
   cursorLabel: string;
+  scene?: string;
 }
 
-function CardMedia({ poster, videoSrc, cursorLabel }: CardMediaProps) {
+/* Cena em loop que toca sozinha enquanto o card está na tela. */
+function SceneVideo({ src, poster }: { src: string; poster: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || REDUCED) return;
+    v.muted = true;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (!v.src) v.src = src; v.play().catch(() => {}); }
+      else v.pause();
+    }, { rootMargin: '200px' });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [src]);
+  return (
+    <video
+      ref={ref} muted loop playsInline preload="none" poster={poster} aria-hidden="true"
+      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+    />
+  );
+}
+
+function CardMedia({ poster, videoSrc, cursorLabel, scene }: CardMediaProps) {
   return (
     // @ts-ignore data-media is valid
     <div data-media="" style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: '#161616' }}>
@@ -103,18 +128,48 @@ function CardMedia({ poster, videoSrc, cursorLabel }: CardMediaProps) {
       <div data-wipe="" />
       {/* @ts-ignore */}
       <span data-cursor="">{cursorLabel}</span>
+      {scene && <SceneVideo src={scene} poster={poster} />}
       <video
         // @ts-ignore
         data-hover-video=""
+        data-over-scene={scene ? '' : undefined}
         data-src={videoSrc}
         muted
         loop
         playsInline
         preload="none"
-        poster={poster}
+        poster={scene ? undefined : poster}
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
       />
     </div>
+  );
+}
+
+/* Moldura de fogo do Fire After Ashes: simulação feita no Blender (Mantaflow),
+   lenta e em tons de laranja como no clipe (tools/fogo-3d). Duas camadas: o fogo
+   atrás da mídia, saindo pelos lados e por cima; e na frente dela a base das
+   chamas cobrindo a borda, o que dá a profundidade. */
+const FX_IMG = { alt: '', 'aria-hidden': true, loading: 'lazy', decoding: 'async' } as const;
+function FireFrame() {
+  return (
+    <img
+      {...FX_IMG}
+      src={REDUCED ? '/fx/fogo-parado.webp' : '/fx/fogo.webp'}
+      style={{
+        position: 'absolute', left: '-11.9%', top: '-56.57%',
+        width: '123.81%', maxWidth: 'none', height: '164.19%', zIndex: -1, pointerEvents: 'none', userSelect: 'none',
+        clipPath: 'inset(0 0 4.65% 0)', /* corta a chama de baixo para não cobrir o título */
+      }}
+    />
+  );
+}
+function FireFront() {
+  return (
+    <img
+      {...FX_IMG}
+      src={REDUCED ? '/fx/fogo-frente-parado.webp' : '/fx/fogo-frente.webp'}
+      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: 1, pointerEvents: 'none', userSelect: 'none' }}
+    />
   );
 }
 
@@ -176,7 +231,7 @@ export default function Projects() {
           </a>
 
           {/* Cards 2+: grid de 2 colunas (o último ocupa a largura toda se sobrar sozinho) */}
-          <div className="proj-secondary-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginTop: 36 }}>
+          <div className="proj-secondary-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 'clamp(40px, 5vw, 72px)', rowGap: 'clamp(72px, 8vw, 120px)', marginTop: 'clamp(104px, 10vw, 144px)' }}>
             {rest.map((p, i) => {
               const wide = rest.length % 2 === 1 && i === rest.length - 1;
               return (
@@ -190,12 +245,15 @@ export default function Projects() {
                 rel="noopener"
                 style={{ display: 'flex', flexDirection: 'column', gap: 14, color: 'inherit', gridColumn: wide ? '1 / -1' : undefined }}
               >
-                <div className={wide ? 'proj-wide-media' : undefined} style={{ aspectRatio: wide ? '16/8' : '4/3' }}>
+                <div className={wide ? 'proj-wide-media' : undefined} style={{ aspectRatio: wide ? '16/8' : '4/3', position: 'relative', isolation: 'isolate' }}>
+                  {p.fx === 'fire' && !wide && <FireFrame />}
                   <CardMedia
                     poster={p.img}
                     videoSrc={p.video ?? ''}
                     cursorLabel={t.projects.viewCase}
+                    scene={p.scene}
                   />
+                  {p.fx === 'fire' && !wide && <FireFront />}
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>

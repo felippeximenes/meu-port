@@ -3,6 +3,8 @@ type Lang = 'pt' | 'en';
 interface Project {
   n: string; name: string; tags: string[]; href: string;
   desc: string; img: string; site: string; video?: string;
+  fx?: 'fire';   /* moldura animada em volta da mídia do card */
+  scene?: string; /* cena em loop que toca sozinha; o video entra no hover */
 }
 interface Service  { title: string; desc: string; chips: string[]; }
 interface Step     { n: string; title: string; desc: string; }
@@ -37,7 +39,7 @@ export const projects: Record<Lang, Project[]> = {
       tags: ['three.js · GLSL', 'GSAP · ScrollTrigger', 'Blender · React'],
       href: 'https://fireafterashes.com/',
       desc: 'Landing page de fã que conta, na rolagem, o retorno do K/DA em 2026, do velório em chamas ao palco sob chuva de confete. Cada efeito nasce de um momento do clipe: o velório pega fogo e o título se condensa a partir da fumaça, a lâmina da Akali rasga a página, um caixão 3D se abre para revelar a Kai\'Sa e o coração do Encanto da Ahri é empurrado contra a tela. São 11 seções, 7 cenas WebGL com shaders GLSL escritos à mão (fogo com ruído fbm, neon, metal cromado), 5 modelos 3D criados por script Python no Blender, vídeo controlado pela rolagem com quadros all-intra e um mapa 3D de Runeterra montado num Web Worker. Os efeitos são pré-compilados atrás da tela de carregamento, o que reduziu as travadas de 8 a 16 para 1 a 4 por passada. Em português e inglês, com versão parada para quem prefere menos movimento. Projeto de fã, não oficial.',
-      img: '/projects/kdalp.png', site: 'fireafterashes.com', video: '/video/kdalp.mp4',
+      img: '/projects/kdalp.png', site: 'fireafterashes.com', video: '/video/kdalp.mp4', fx: 'fire', scene: '/video/kdalp-cena.mp4',
     },
     {
       n: '03', name: 'Lumi',
@@ -95,7 +97,7 @@ export const projects: Record<Lang, Project[]> = {
       tags: ['three.js · GLSL', 'GSAP · ScrollTrigger', 'Blender · React'],
       href: 'https://fireafterashes.com/',
       desc: "Fan landing page that tells K/DA's 2026 comeback through scrolling, from a funeral in flames to a stage under falling confetti. Every effect comes from a moment in the music video: the funeral catches fire and the title condenses out of the smoke, Akali's blade tears the page open, a 3D coffin opens to reveal Kai'Sa, and Ahri's Charm heart is pushed against the screen. It has 11 sections, 7 WebGL scenes with hand-written GLSL shaders (fbm-noise fire, neon, chrome), 5 3D models built with Python scripts in Blender, scroll-driven video encoded all-intra, and a 3D map of Runeterra built in a Web Worker. Effects are precompiled behind the loading screen, which cut stutters from 8 to 16 down to 1 to 4 per pass. Available in Portuguese and English, with a still version for reduced motion. Unofficial fan project.",
-      img: '/projects/kdalp.png', site: 'fireafterashes.com', video: '/video/kdalp.mp4',
+      img: '/projects/kdalp.png', site: 'fireafterashes.com', video: '/video/kdalp.mp4', fx: 'fire', scene: '/video/kdalp-cena.mp4',
     },
     {
       n: '03', name: 'Lumi',
