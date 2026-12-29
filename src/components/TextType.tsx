@@ -9,7 +9,7 @@ import './TextType.css';
  * under prefers-reduced-motion, showing the final text right away instead.
  * Also fixed a gap in the original: with loop=false it never called
  * onSentenceComplete after the last item finished typing (only after a
- * delete cycle, which never happens without looping) — this version fires
+ * delete cycle, which never happens without looping), this version fires
  * it right before returning, which the two-tone headline handoff needs.
  */
 interface TextTypeProps {

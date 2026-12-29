@@ -25,7 +25,7 @@ interface LogoGLProps {
   alt: string;
 }
 
-/** The FX mark as a real extruded 3D model — same flat brand color on every
+/** The FX mark as a real extruded 3D model, same flat brand color on every
  * face (no lighting, so it never shades/tints), tilting toward the cursor
  * and growing slightly on hover. Falls back to the flat PNG when reduced
  * motion is requested or WebGL isn't available. */
@@ -61,7 +61,7 @@ export default function LogoGL({ src, size = 40, alt }: LogoGLProps) {
     camera.position.set(0, 0, 3.6);
 
     const geometry = buildGeometry(0.24);
-    // Flat, unlit color sampled straight from the source PNG's own pixels —
+    // Flat, unlit color sampled straight from the source PNG's own pixels -
     // MeshBasicMaterial ignores lighting entirely, so this exact RGB is what
     // renders on every face at every angle, never shaded lighter or darker.
     const material = new THREE.MeshBasicMaterial({ color: 0xfd5429 });
@@ -73,7 +73,7 @@ export default function LogoGL({ src, size = 40, alt }: LogoGLProps) {
     let targetRotY = 0;
     let raf = 0;
     const tick = () => {
-      // Scale eases in slower than rotation — gives the grow-up a bit of
+      // Scale eases in slower than rotation, gives the grow-up a bit of
       // weight, while the tilt still tracks the cursor closely.
       const s = mesh.scale.x + (targetScale - mesh.scale.x) * 0.1;
       mesh.scale.setScalar(s);

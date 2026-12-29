@@ -313,7 +313,7 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Dark closing band: identity mark, nav, social, status — bleeds full width */}
+      {/* Dark closing band: identity mark, nav, social, status, bleeds full width */}
       <div className="footer-dark-band" style={{ background: '#161616', padding: '64px 24px 30px' }}>
         <div style={{ maxWidth: 620, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, textAlign: 'center' }}>
           <LogoGL src="/brand/fx-mono-ember.png" alt="FX" size={78} />

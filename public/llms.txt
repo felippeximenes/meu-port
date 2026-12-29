@@ -1,4 +1,4 @@
-# Felippe Ximenes — Full-Stack Developer & AI Engineer
+# Felippe Ximenes, Full-Stack Developer & AI Engineer
 
 Portfolio profissional de Felippe Ximenes, desenvolvedor full-stack com foco em engenharia de IA, baseado no Rio de Janeiro, Brasil.
 
@@ -8,20 +8,24 @@ Especializado em desenvolvimento full-stack e IA generativa: de APIs serverless 
 
 ## Projetos principais
 
-- **Shadow** (useshadowai.com) — Copiloto de IA para reuniões e treino de entrevista no Windows: app Tauri 2 + Rust com transcrição em tempo real (OpenAI Realtime), respostas a partir das notas do usuário, servidor Node + Postgres e pagamentos via Paddle.
-- **Certara** (certara.com.br) — Plataforma SaaS de preparação para certificações AWS com pipeline RAG, 13 Lambdas Python, Stripe e Cognito.
-- **Certara Agent** — Assistente de estudos agentic com LangGraph, RAG via Qdrant e AWS SAM.
-- **EduTrack** — LMS com três perfis de acesso, emissão automática de certificados em PDF com QR code e deploy Vercel + Railway.
-- **Moldz3D** (moldz3d.com.br) — E-commerce de impressão 3D com checkout nativo Pix/boleto/cartão, MercadoPago, visual editorial e SEO técnico (JSON-LD, pré-render, blog).
-- **Caminhos** — Landing page com motion design avançado: carrossel 3D, tilt com springs do Framer Motion e acessibilidade completa.
+- **Shadow** (useshadowai.com): copiloto de IA para reuniões e treino de entrevista no Windows. App Tauri 2 + Rust com transcrição em tempo real (OpenAI Realtime), respostas a partir das notas do usuário, servidor Node + Postgres e pagamentos via Stripe.
+- **Fire After Ashes** (fireafterashes.com): landing page de fã sobre o retorno do K/DA em 2026, contada na rolagem, com 7 cenas WebGL e shaders GLSL próprios, 5 modelos 3D feitos no Blender, GSAP ScrollTrigger e vídeo controlado pela rolagem.
+- **Lumi** (github.com/felippeximenes/lumi-agente-clinica): agente de IA no n8n que agenda atendimentos de clínicas de estética pelo Telegram (texto e áudio), usando Google Calendar com reserva sem horário duplicado, Google Sheets, encaminhamento à recepção e lembrete automático.
+- **Certara** (certara.com.br): plataforma SaaS de preparação para certificações AWS com pipeline RAG, 13 Lambdas Python, Stripe e Cognito.
+- **Certara Agent**: assistente de estudos agentic com LangGraph, RAG via Qdrant e AWS SAM.
+- **EduTrack**: LMS com três perfis de acesso, emissão automática de certificados em PDF com QR code e deploy Vercel + Railway.
+- **Moldz3D** (moldz3d.com.br): e-commerce de impressão 3D com checkout nativo Pix/boleto/cartão, MercadoPago, visual editorial e SEO técnico (JSON-LD, pré-render, blog).
+- **Caminhos**: landing page com motion design avançado, carrossel 3D, tilt com springs do Framer Motion e acessibilidade completa.
 
 ## Stack
 
 - **Frontend:** React 18, TypeScript, Vite, Framer Motion, Tailwind CSS
 - **Backend:** Node.js, FastAPI, Python, Prisma, PostgreSQL, MongoDB
 - **Cloud & IA:** AWS Lambda, SAM, Cognito, LangGraph, LangChain, RAG, Qdrant, OpenAI API
+- **3D e motion:** three.js, GLSL, GSAP, Blender
 - **Desktop:** Tauri 2, Rust
-- **Infra:** Docker, Railway, Vercel, Netlify, Cloudflare Pages, Stripe, MercadoPago, Paddle
+- **Automação:** n8n
+- **Infra:** Docker, Railway, Vercel, Netlify, Cloudflare Pages, Stripe, MercadoPago
 
 ## Contato
 

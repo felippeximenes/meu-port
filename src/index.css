@@ -275,7 +275,7 @@ button, a[data-cta] { transition: transform 160ms var(--ease-out), color 200ms e
 
 /* ── Hero ────────────────────────────────────────────────────────────────── */
 /* Above 768px: scroll-jacked hero (see Hero.tsx #hero-track). At or below it,
-   Hero.tsx renders a static, non-scroll-driven layout instead — the pin
+   Hero.tsx renders a static, non-scroll-driven layout instead, the pin
    mechanism needs the full 100vh per layer, which only makes sense once
    there's enough width for the monitor to fill it without leaving a gap. */
 @media (max-width: 380px) {
@@ -286,12 +286,12 @@ button, a[data-cta] { transition: transform 160ms var(--ease-out), color 200ms e
    viewport bottom and visible at rest, not just once scrolled into the pin
    (see Hero.tsx). Its own text takes a roughly fixed pixel height regardless
    of viewport height, so on a short viewport it eats a much bigger share of
-   the screen — enough, at ~375px tall, to overlap the monitor stage peeking
+   the screen, enough, at ~375px tall, to overlap the monitor stage peeking
    in above it. Shrinking the headline's own top padding and the overlay's
    padding/line count claws back enough height to stop the overlap. */
 @media (max-height: 500px) and (max-width: 950px) {
   /* Nav is position:absolute, ~78px tall (22px padding + its own button
-     height) — the padding-top has to clear that regardless of how tight
+     height), the padding-top has to clear that regardless of how tight
      everything else gets, or the headline sits under the nav links. */
   .hero-static-headline { padding-top: 88px !important; padding-bottom: 14px !important; }
   .hero-static-headline h1 { font-size: 32px !important; }
@@ -314,7 +314,7 @@ button, a[data-cta] { transition: transform 160ms var(--ease-out), color 200ms e
   .sobre-card-col { width: 100%; max-width: 340px; margin: 0 auto; }
   /* The ghost word's tight line-height (0.72) plus its negative bottom
      margin are tuned for how much room desktop's own layout leaves below
-     it — on a mobile-width section the same numbers push the glyphs past
+     it, on a mobile-width section the same numbers push the glyphs past
      the section's own (overflow:hidden) bottom edge, chopping "SOBRE"
      mid-letter right where the next section starts. Loosening both just
      for mobile gives the full glyph height room to render before that
@@ -352,7 +352,7 @@ button, a[data-cta] { transition: transform 160ms var(--ease-out), color 200ms e
      FAQ header (.faq-header): stack instead of forcing them side by side. */
   .svc-header { flex-direction: column !important; align-items: flex-start !important; gap: 16px !important; }
   /* This heading is a full sentence, not a short 2-4 word headline like
-     the other display headings on the site — the same tight tracking and
+     the other display headings on the site, the same tight tracking and
      36px+ floor that reads fine for those wraps this one into a dozen
      one-word lines on a narrow phone. Sized and loosened specifically for
      running text at display scale instead of a single punchy phrase. */
