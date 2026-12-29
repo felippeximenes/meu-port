@@ -7,8 +7,6 @@ interface Project {
   scene?: string; /* cena em loop que toca sozinha; o video entra no hover */
 }
 interface Service  { title: string; desc: string; chips: string[]; }
-interface Step     { n: string; title: string; desc: string; }
-interface Faq      { q: string; a: string; }
 interface Experience {
   company: string; role: string; period: string;
   current?: boolean; year: string; chips: string[]; highlights: string[];
@@ -179,42 +177,6 @@ export const services: Record<Lang, Service[]> = {
       desc: 'From the initial conversation to the live product: React front-end, solid back-end, real payments (Stripe, MercadoPago), admin panel with analytics, and data compliance. You walk away with the repository, the infrastructure, and everything you need to keep the project running independently.',
       chips: ['React · TypeScript', 'Stripe · MercadoPago', 'Angular · Next.js'],
     },
-  ],
-};
-
-/* ─── Process steps ─────────────────────────────────────────────────────── */
-export const steps: Record<Lang, Step[]> = {
-  pt: [
-    { n: '01', title: 'Conversa inicial',  desc: 'Entendo o objetivo, o público e o que já existe. Sem compromisso: é onde alinhamos expectativas antes de qualquer proposta.' },
-    { n: '02', title: 'Escopo & proposta', desc: 'Defino entregas, prazos e valores numa proposta clara. Sem surpresas no meio do caminho.' },
-    { n: '03', title: 'Desenvolvimento',   desc: 'Desenvolvo em ciclos curtos, com entregas parciais para você acompanhar e ajustar antes que vire problema.' },
-    { n: '04', title: 'Entrega',           desc: 'Produto publicado, testado e documentado. Você fica com o repositório, as credenciais e tudo que é seu.' },
-    { n: '05', title: 'Suporte',           desc: 'Um período de ajustes está incluso na entrega. Podemos combinar manutenção contínua se o projeto pedir.' },
-  ],
-  en: [
-    { n: '01', title: 'Initial conversation', desc: "I understand the goal, the audience, and what already exists. No commitment: it's where we align expectations before any proposal." },
-    { n: '02', title: 'Scope & proposal',     desc: 'I define deliverables, timelines, and pricing in a clear proposal. No surprise items midway.' },
-    { n: '03', title: 'Development',          desc: 'I develop in short cycles with partial deliveries so you can track progress and adjust before it becomes a problem.' },
-    { n: '04', title: 'Delivery',             desc: "Product published, tested, and documented. You walk away with the repository, credentials, and everything that's yours." },
-    { n: '05', title: 'Support',              desc: 'An adjustment period is already included in the delivery. We can arrange ongoing maintenance if the project calls for it.' },
-  ],
-};
-
-/* ─── FAQs ──────────────────────────────────────────────────────────────── */
-export const faqs: Record<Lang, Faq[]> = {
-  pt: [
-    { q: 'Qual é o prazo típico de um projeto?', a: 'Depende do escopo: uma landing page leva de 1 a 2 semanas; aplicações completas com back-end e integrações costumam levar de 4 a 8 semanas. Depois da primeira conversa envio um cronograma detalhado.' },
-    { q: 'Com quais tecnologias você trabalha?', a: 'No front, com React, Angular e Next.js. No back, com Node.js/NestJS e FastAPI em Python. Na infra, com AWS (Lambda, Bedrock, DynamoDB, SAM), MongoDB, PostgreSQL e bancos vetoriais (Qdrant, PGVector). Em IA, com pipelines RAG, agentes com LangGraph e LLMs via Amazon Bedrock.' },
-    { q: 'O que você precisa para começar?', a: 'Uma conversa sobre o objetivo do projeto, referências que você gosta e o que já existe (marca, conteúdo, sistemas). A partir daí eu monto escopo e proposta.' },
-    { q: 'Você oferece suporte após a entrega?', a: 'Sim. Todo projeto inclui um período de suporte para ajustes e correções. Podemos combinar manutenção contínua se fizer sentido.' },
-    { q: 'Qual a melhor forma de falar com você?', a: 'Email: felippelpximenes@outlook.com. Também estou no LinkedIn e no GitHub; os links estão no rodapé.' },
-  ],
-  en: [
-    { q: 'What is the typical timeline for a project?', a: 'It depends on the scope: a landing page takes 1 to 2 weeks; complete applications with back-end and integrations usually take 4 to 8 weeks. After our first conversation I send a detailed timeline.' },
-    { q: 'What technologies do you work with?', a: 'On the front, React, Angular, and Next.js. On the back, Node.js/NestJS and FastAPI in Python. On infrastructure, AWS (Lambda, Bedrock, DynamoDB, SAM), MongoDB, PostgreSQL, and vector databases (Qdrant, PGVector). In AI, RAG pipelines, agents with LangGraph, and LLMs via Amazon Bedrock.' },
-    { q: 'What do you need to get started?', a: 'A conversation about the project goal, references you like, and what already exists (brand, content, systems). From there I put together the scope and proposal.' },
-    { q: 'Do you offer support after delivery?', a: 'Yes. Every project includes a support period for adjustments and fixes. We can arrange ongoing maintenance if it makes sense.' },
-    { q: "What's the best way to reach you?", a: 'Email: felippelpximenes@outlook.com. Also on LinkedIn and GitHub; links are in the footer.' },
   ],
 };
 

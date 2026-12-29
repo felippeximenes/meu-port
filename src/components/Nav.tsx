@@ -3,7 +3,7 @@ import { useT } from '../i18n';
 import { EMAIL } from '../data';
 import { useRef } from 'react';
 
-const HREFS = ['#trabalho', '#servicos', '#processo', '#faq'];
+const HREFS = ['#sobre', '#trabalho', '#servicos', '#experiencia'];
 
 const pillStyle: React.CSSProperties = {
   position: 'relative', zIndex: 1,

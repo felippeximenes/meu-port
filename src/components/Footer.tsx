@@ -7,7 +7,7 @@ import { useMagnetic } from '../hooks/useMagnetic';
 import TextType from './TextType';
 import LogoGL from './LogoGL';
 
-const SECTION_HREFS = ['#trabalho', '#servicos', '#processo', '#faq'];
+const SECTION_HREFS = ['#sobre', '#trabalho', '#servicos', '#experiencia'];
 
 function MailIcon() {
   return (

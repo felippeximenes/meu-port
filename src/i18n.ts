@@ -3,8 +3,8 @@ import { useLang } from './contexts/LanguageContext';
 const T = {
   nav: {
     items: {
-      pt: ['Trabalhos', 'Serviços', 'Processo', 'FAQ'],
-      en: ['Work', 'Services', 'Process', 'FAQ'],
+      pt: ['Sobre', 'Trabalhos', 'Serviços', 'Experiência'],
+      en: ['About', 'Work', 'Services', 'Experience'],
     },
     cta: { pt: 'Fale comigo', en: 'Contact me' },
   },
@@ -49,15 +49,6 @@ const T = {
     headingNormal: { pt: 'Construo o produto inteiro: do back-end aos agentes de IA que fazem a diferença de verdade.', en: 'I build the whole product: from back-end to the AI agents that make the real difference.' },
     available:     { pt: 'Disponível para projetos', en: 'Available for projects' },
   },
-  process: {
-    label:   { pt: 'Como trabalho', en: 'How I work' },
-    heading: { pt: 'Como eu trabalho, da primeira conversa ao produto no ar.', en: 'How I work, from the first conversation to the live product.' },
-  },
-  faq: {
-    label:   { pt: 'FAQ',                              en: 'FAQ' },
-    heading: { pt: 'Respostas para as dúvidas mais comuns antes de começar.', en: 'Answers to the most common questions before we start.' },
-    badge:   { pt: 'Estou aqui para ajudar',           en: "I'm here to help" },
-  },
   experience: {
     label:   { pt: 'Experiência', en: 'Experience' },
     heading: { pt: 'Onde apliquei o que sei, do atendimento multilíngue a pipelines de IA em produção.', en: 'Where I put my skills, from multilingual service to AI pipelines in production.' },
@@ -82,8 +73,8 @@ const T = {
     formThanks:      { pt: 'Obrigado pelo contato!', en: 'Thanks for reaching out!' },
     formSendAnother: { pt: 'Enviar outra mensagem', en: 'Send another message' },
     navItems: {
-      pt: ['Trabalhos', 'Serviços', 'Processo', 'FAQ'],
-      en: ['Work', 'Services', 'Process', 'FAQ'],
+      pt: ['Sobre', 'Trabalhos', 'Serviços', 'Experiência'],
+      en: ['About', 'Work', 'Services', 'Experience'],
     },
     copyright: { pt: 'Rio de Janeiro, Brasil', en: 'Rio de Janeiro, Brazil' },
   },
@@ -104,8 +95,6 @@ export function useT() {
     },
     projects:   { label: p(T.projects.label), heading: p(T.projects.heading), viewCase: p(T.projects.viewCase), viewAll: p(T.projects.viewAll) },
     services:   { label: p(T.services.label), headingNormal: p(T.services.headingNormal), available: p(T.services.available) },
-    process:    { label: p(T.process.label), heading: p(T.process.heading) },
-    faq:        { label: p(T.faq.label), heading: p(T.faq.heading), badge: p(T.faq.badge) },
     experience: { label: p(T.experience.label), heading: p(T.experience.heading), current: p(T.experience.current) },
     footer:     {
       label: p(T.footer.label), ctaLine1: p(T.footer.ctaLine1), ctaLine2: p(T.footer.ctaLine2),

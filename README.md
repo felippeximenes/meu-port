@@ -83,7 +83,7 @@ src/
 │   ├── LogoGL.tsx          # logo 3D interativa do rodapé (Three.js)
 │   ├── Nav.tsx, Footer.tsx, Preloader.tsx
 │   ├── SobreSection.tsx, Projects.tsx, Services.tsx
-│   ├── Process.tsx, Experience.tsx, FaqSection.tsx
+│   ├── Experience.tsx, badgeScene.ts   # linha do tempo; crachá 3D da seção Sobre
 │   └── SplitHeading.tsx, TextType.tsx   # utilitários de tipografia animada
 ├── hooks/
 │   ├── useReveal.ts        # reveal por IntersectionObserver com stagger
@@ -91,7 +91,7 @@ src/
 │   └── useGhostParallax.ts # parallax horizontal ligado ao scroll
 ├── contexts/LanguageContext.tsx  # PT/EN
 ├── data/logoPath.json      # contorno vetorial do logo, gerado offline
-├── data.ts                 # projetos, skills, FAQs, links
+├── data.ts                 # projetos, skills, experiências, links
 └── i18n.ts                 # todas as strings PT/EN do site
 
 public/

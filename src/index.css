@@ -24,10 +24,8 @@ body { margin: 0; color: var(--graphite); font-family: var(--grot); font-weight:
 ::selection { background: var(--ember); color: #fff; }
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--ember); }
-summary::-webkit-details-marker { display: none; }
-summary { list-style: none; transition: color 200ms ease; }
 
-/* Scroll-reveal: shared by Process cards, Project cards, Services rows,
+/* Scroll-reveal: shared by Project cards, Services rows,
    the Sobre availability line, and the Footer CTA. Toggled by useReveal().
    Opacity only: clip-path/transform would clip the element to zero visible
    area pre-reveal, which some Chromium builds then treat as permanently
@@ -41,20 +39,10 @@ summary { list-style: none; transition: color 200ms ease; }
 }
 [data-reveal][data-revealed] { opacity: 1; }
 
-/* FAQ answers: transitions so fast open/close retargets from current value */
-#faq details summary ~ p {
-  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), display 200ms allow-discrete;
-}
-#faq details:not([open]) summary ~ p { opacity: 0; transform: translateY(-6px); }
-@starting-style { #faq details[open] summary ~ p { opacity: 0; transform: translateY(-6px); } }
-summary [data-chevron] { transition: transform 200ms var(--ease-out); }
-details[open] summary [data-chevron] { transform: rotate(45deg); }
-
 @media (hover: hover) and (pointer: fine) {
   a[data-card] [data-media] > * { transition: transform 200ms var(--ease-out); }
   a[data-card]:hover [data-media] > * { transform: scale(1.03); }
   a[data-pill]:hover { color: #fff; border-color: rgba(255,255,255,0.42); }
-  summary:hover, summary:hover [data-chevron] { color: var(--ember); }
   article[data-service] { transition: color 200ms ease, transform 200ms var(--ease-out), opacity 620ms var(--ease-out); }
   article[data-service]:hover { transform: translateX(10px); }
 }
@@ -76,8 +64,6 @@ button, a[data-cta] { transition: transform 160ms var(--ease-out), color 200ms e
   [data-reveal] { opacity: 1 !important; }
   a[data-card]:hover [data-media] > * { transform: none; }
   article[data-service]:hover { transform: none; }
-  #faq details summary ~ p { transform: none; }
-  details[open] summary [data-chevron] { transform: rotate(45deg); }
   .nav-indicator { transition: opacity 200ms ease !important; }
   .lang-thumb { transition: none !important; }
 }
@@ -302,8 +288,8 @@ button, a[data-cta] { transition: transform 160ms var(--ease-out), color 200ms e
   /* The "Disponível para projetos" badge sits beside the heading with
      white-space:nowrap; on very narrow phones (~320-330px) the heading's
      own shrink floor plus the badge's fixed width no longer both fit on
-     one row, pushing the badge past the viewport edge. Same fix as the
-     FAQ header (.faq-header): stack instead of forcing them side by side. */
+     one row, pushing the badge past the viewport edge, so
+     they stack instead of forcing them side by side. */
   .svc-header { flex-direction: column !important; align-items: flex-start !important; gap: 16px !important; }
   /* This heading is a full sentence, not a short 2-4 word headline like
      the other display headings on the site, the same tight tracking and
@@ -311,18 +297,6 @@ button, a[data-cta] { transition: transform 160ms var(--ease-out), color 200ms e
      one-word lines on a narrow phone. Sized and loosened specifically for
      running text at display scale instead of a single punchy phrase. */
   .svc-heading { font-size: clamp(26px,7vw,38px) !important; line-height: 1.08 !important; letter-spacing: -0.03em !important; }
-}
-
-/* ── Process ─────────────────────────────────────────────────────────────── */
-@media (max-width: 1024px) {
-  .process-grid { grid-template-columns: repeat(3, 1fr) !important; }
-}
-@media (max-width: 640px) {
-  #processo { padding-top: 72px !important; padding-bottom: 72px !important; }
-  .process-grid { grid-template-columns: repeat(2, 1fr) !important; }
-}
-@media (max-width: 400px) {
-  .process-grid { grid-template-columns: 1fr !important; }
 }
 
 /* ── Experience ──────────────────────────────────────────────────────────── */
@@ -334,12 +308,6 @@ button, a[data-cta] { transition: transform 160ms var(--ease-out), color 200ms e
   #experiencia { padding-top: 72px !important; padding-bottom: 72px !important; }
   article[data-entry] { grid-template-columns: 1fr !important; gap: 10px !important; }
   .exp-highlights { padding-left: 14px !important; }
-}
-
-/* ── FAQ ─────────────────────────────────────────────────────────────────── */
-@media (max-width: 640px) {
-  #faq { padding-top: 72px !important; padding-bottom: 72px !important; }
-  .faq-header { flex-direction: column !important; align-items: flex-start !important; gap: 16px !important; }
 }
 
 /* ── Footer ──────────────────────────────────────────────────────────────── */
@@ -362,7 +330,7 @@ button, a[data-cta] { transition: transform 160ms var(--ease-out), color 200ms e
 
 /* ── Global side padding em telas muito pequenas ─────────────────────────── */
 @media (max-width: 480px) {
-  #sobre, #trabalho, #servicos, #processo, #experiencia, #faq, #contato {
+  #sobre, #trabalho, #servicos, #experiencia, #contato {
     padding-left: 16px !important;
     padding-right: 16px !important;
   }

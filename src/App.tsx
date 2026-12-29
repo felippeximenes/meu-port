@@ -7,9 +7,7 @@ import Hero from './components/Hero';
 import SobreSection from './components/SobreSection';
 import Projects from './components/Projects';
 import Services from './components/Services';
-import Process from './components/Process';
 import Experience from './components/Experience';
-import FaqSection from './components/FaqSection';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -21,9 +19,7 @@ export default function App() {
       <SobreSection />
       <Projects />
       <Services />
-      <Process />
       <Experience />
-      <FaqSection />
       <Footer />
       <Analytics />
       <SpeedInsights />
