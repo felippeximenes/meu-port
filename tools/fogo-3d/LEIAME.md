@@ -10,3 +10,9 @@ massas largas e lentas, miolo amarelo, corpo laranja e pontas vermelhas.
    Gera `fogo.webp` (atrás do card), `fogo-frente.webp` (por cima da borda) e as versões paradas, para `public/fx/`.
 
 Ajustes: `ts` é a velocidade, `diss` é quanto a chama dura (altura) e as cores ficam em `RAMP`, no `raymarch.py`.
+
+## Faixa do painel (em uso)
+
+A seção de projetos usa só as chamas de cima, baixas, na base da cena:
+`python faixa.py fogo.webp <saida>` gera `fogo-faixa.webp` e `fogo-faixa-parado.webp`.
+O `fogo.webp` original saiu do site e está no histórico do Git (commit 394f8e5), ou pode ser refeito com os passos acima.

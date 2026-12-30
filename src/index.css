@@ -234,6 +234,16 @@ button, a[data-cta] { transition: transform 160ms var(--ease-out), color 200ms e
   transform: translate(-50%, -50%); border-radius: 18px;
 }
 
+.sobre-shake {
+  grid-area: badge; align-self: end; justify-self: center; z-index: 3; margin: 0 0 -10px;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px;
+  border: 1px solid #dedce1; border-radius: 22px; background: #fff; color: #161616; font: 600 14px/1 var(--grot); letter-spacing: -0.01em; white-space: nowrap;
+  animation: shakeIn 500ms var(--ease-out) both;
+}
+button.sobre-shake { border-color: #161616; background: #161616; color: #fff; cursor: pointer; }
+.sobre-shake svg { animation: shakeIcon 2.4s ease-in-out infinite; }
+@keyframes shakeIn { from { opacity: 0; transform: translateY(8px); } }
+@keyframes shakeIcon { 0%, 60%, 100% { transform: none; } 66%, 78% { transform: rotate(-14deg); } 72%, 84% { transform: rotate(14deg); } }
 .sobre-facts { grid-area: facts; margin: 0; display: flex; gap: 24px clamp(20px, 2.5vw, 48px); justify-content: space-between; border-top: 1px solid #dedce1; padding-top: 20px; }
 .sobre-facts > div { min-width: 0; }
 .sobre-facts dt { font-family: var(--mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: -0.01em; color: #7b7a7c; margin-bottom: 8px; }
@@ -297,6 +307,14 @@ button, a[data-cta] { transition: transform 160ms var(--ease-out), color 200ms e
 .proj-media[data-align='bottom'] > * { object-position: center 88%; }
 .proj-media > video { opacity: 0; transition: opacity 320ms ease; }
 .proj-media > video[data-ready] { opacity: 1; }
+/* Fire After Ashes: chamas baixas que nascem da borda do painel e sobem quando ele abre */
+.proj-media > .proj-fire {
+  inset: auto 0 -1px; height: clamp(52px, 23%, 132px); object-fit: fill; pointer-events: none;
+  opacity: 0; transform: scaleY(0.2); transform-origin: 50% 100%; transition: opacity 300ms ease, transform 300ms ease;
+}
+/* a base das chamas se funde com o preto do painel */
+.proj-media:has(.proj-fire)::after { content: ''; position: absolute; inset: auto 0 0; height: clamp(18px, 8%, 46px); background: linear-gradient(to top, var(--onyx), transparent); pointer-events: none; }
+.proj-item[data-on] .proj-fire { opacity: 0.9; transform: none; transition: opacity 900ms ease 420ms, transform 1500ms var(--ease-out) 420ms; }
 .proj-info { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(20px, 2.6cqw, 44px); align-items: center; padding: 24px clamp(20px, 2cqw, 32px); }
 .proj-info h3 { max-width: 4.9em; text-wrap: balance; font: 400 clamp(36px, 4.2cqw, 68px)/0.98 var(--hero-font); text-transform: uppercase; }
 .proj-info > div:nth-child(2) { display: flex; flex-direction: column; gap: 12px; }
@@ -371,7 +389,7 @@ button, a[data-cta] { transition: transform 160ms var(--ease-out), color 200ms e
   .proj-info p { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .proj-item, .proj-tab, .proj-body, .proj-item[data-on] .proj-body, .proj-media > video { transition: none; }
+  .proj-item, .proj-tab, .proj-body, .proj-item[data-on] .proj-body, .proj-media > video, .proj-item .proj-fire { transition: none !important; }
   .proj-dialog[open] { animation: none; }
 }
 

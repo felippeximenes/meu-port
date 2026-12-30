@@ -14,6 +14,8 @@ const STACKED = '(max-width: 1024px)'; /* mesma medida do index.css */
 function Media({ p, active, alt }: { p: Project; active: boolean; alt: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
+  const [lit, setLit] = useState(false); /* o fogo só baixa na primeira vez que o painel abre */
+  useEffect(() => { if (active) setLit(true); }, [active]);
   const src = p.scene ?? p.video;
   useEffect(() => {
     const v = ref.current;
@@ -26,6 +28,7 @@ function Media({ p, active, alt }: { p: Project; active: boolean; alt: string })
     <div className="proj-media" data-align={p.align}>
       <img src={p.img} alt={alt} loading="lazy" decoding="async" />
       <video ref={ref} data-ready={ready ? '' : undefined} muted loop playsInline preload="none" aria-hidden="true" onPlaying={() => setReady(true)} />
+      {p.fx === 'fire' && lit && <img className="proj-fire" src={REDUCED ? '/fx/fogo-faixa-parado.webp' : '/fx/fogo-faixa.webp'} alt="" aria-hidden="true" />}
     </div>
   );
 }

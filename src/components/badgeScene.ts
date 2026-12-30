@@ -5,7 +5,8 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
    uma simulação de Verlet: o cordão são duas fitas presas acima da tela, e o
    cartão são quatro pontos ligados por distâncias fixas, então ele balança,
    gira e torce como um objeto de verdade. Dá para empurrar passando o mouse,
-   puxar segurando e virar com um clique. */
+   puxar segurando e virar com um clique. No celular ele também sente a
+   gravidade do aparelho: inclinar faz pender, sacudir joga o crachá. */
 
 const W = 1.6, H = 2.2625;       // cartão, nas unidades do Blender
 const SLOT_Y = H / 2 - 0.15;     // rasgo onde o clipe passa
@@ -27,7 +28,13 @@ export interface BadgeOptions {
   onFail: () => void;            // mostra a imagem no lugar
 }
 
-export function createBadge({ canvas, section, slot, reduced, onReady, onFail }: BadgeOptions) {
+export interface Badge {
+  dispose: () => void;
+  /* liga o sensor do celular; onSensor avisa que ele responde, onShake a primeira sacudida */
+  listenMotion: (onSensor: () => void, onShake: () => void) => void;
+}
+
+export function createBadge({ canvas, section, slot, reduced, onReady, onFail }: BadgeOptions): Badge {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.enabled = true;
@@ -289,6 +296,46 @@ export function createBadge({ canvas, section, slot, reduced, onReady, onFail }:
   section.addEventListener('dragstart', block);
   section.addEventListener('selectstart', block);
 
+  // ── movimento do celular ────────────────────────────────────────────────
+  // O sensor mede a força que segura o aparelho; o contrário dela é o peso que o
+  // crachá sente. A parte lenta é a inclinação, a parte rápida é a sacudida.
+  const tiltNow = new THREE.Vector3(), jolt = new THREE.Vector3(), felt = new THREE.Vector3(), pull = new THREE.Vector3();
+  let restZ = 0, sensing = false, shaken = false, sensorCb = () => {}, shakeCb = () => {};
+  // o iPhone entrega os eixos com o sinal trocado em relação ao padrão
+  const apple = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const onMotion = (e: DeviceMotionEvent) => {
+    const g = e.accelerationIncludingGravity;
+    if (!g || g.x === null || g.y === null || g.z === null) return;
+    const s = apple ? 1 : -1;
+    const ang = THREE.MathUtils.degToRad(screen.orientation?.angle ?? (window as { orientation?: number }).orientation ?? 0);
+    const c = Math.cos(ang), n = Math.sin(ang);
+    felt.set(g.x * c - g.y * n, g.x * n + g.y * c, g.z).multiplyScalar(s);
+    if (!sensing) { sensing = true; tiltNow.copy(felt); restZ = felt.z; sensorCb(); }
+    tiltNow.lerp(felt, 0.07);
+    restZ += (felt.z - restZ) * 0.008;            // cada pessoa segura num ângulo: ele vira o normal
+    jolt.subVectors(felt, tiltNow);
+    if (jolt.length() < 0.7) jolt.set(0, 0, 0);   // tremor da mão
+    else if (!shaken && visible && jolt.length() > 7) { shaken = true; shakeCb(); }
+  };
+  const feel = () => {
+    pull.set(
+      THREE.MathUtils.clamp(tiltNow.x * 0.6, -4, 4),
+      0,
+      THREE.MathUtils.clamp((tiltNow.z - restZ) * 0.8, -5, 5),
+    ).addScaledVector(t1.copy(jolt).multiplyScalar(3.4).clampLength(0, 80), 1).multiplyScalar(DT * DT);
+    for (const q of all) if (q.w) q.p.add(pull);
+    // a sacudida nunca é reta: um lado do cartão recebe mais e ele torce
+    const tw = THREE.MathUtils.clamp(jolt.x * 1.6, -24, 24) * DT * DT;
+    TR.p.z += tw; BR.p.z += tw; TL.p.z -= tw; BL.p.z -= tw;
+    jolt.multiplyScalar(0.97);                    // se o sensor parar, a força some
+    if (grab) return;
+    // as bordas da tela seguram o crachá, como se ele batesse nelas
+    const mx = Math.max(0.25, width / 2 / px - W * 0.36);
+    const cx = (TL.p.x + TR.p.x + BL.p.x + BR.p.x) / 4 - restX, cy = (TL.p.y + TR.p.y + BL.p.y + BR.p.y) / 4 - restY;
+    const ex = cx - THREE.MathUtils.clamp(cx, -mx, mx), ey = Math.max(0, cy - 0.55);
+    if (ex || ey) for (const q of corners) { q.p.x -= ex * 0.09; q.p.y -= ey * 0.09; }
+  };
+
   // ── passo da simulação ──────────────────────────────────────────────────
   let time = 0, scrollV = 0, lastScroll = window.scrollY;
   const step = () => {
@@ -302,6 +349,7 @@ export function createBadge({ canvas, section, slot, reduced, onReady, onFail }:
       q.p.y -= 13 * DT * DT;
       if (!reduced) q.p.x += Math.sin(time * 0.9 + q.p.y * 0.25) * 0.11 * DT * DT;   // brisa
     }
+    if (sensing) feel();
     // rolar a página balança o crachá
     if (scrollV) for (const c of corners) { c.p.y += scrollV * 0.00001; c.p.z += Math.abs(scrollV) * 0.000006; }
     // o cordão resiste à torção: volta para a frente (ou para o verso, depois do clique)
@@ -384,7 +432,14 @@ export function createBadge({ canvas, section, slot, reduced, onReady, onFail }:
   }, undefined, () => { if (!disposed) onFail(); });
   io.observe(section); enter.observe(section); ro.observe(section);
 
-  return () => {
+  const listenMotion = (onSensor: () => void, onShake: () => void) => {
+    if (reduced || disposed) return;
+    sensorCb = onSensor; shakeCb = onShake;
+    window.addEventListener('devicemotion', onMotion);
+  };
+
+  const dispose = () => {
+    window.removeEventListener('devicemotion', onMotion);
     disposed = true; cancelAnimationFrame(raf); io.disconnect(); enter.disconnect(); ro.disconnect();
     section.removeEventListener('pointerdown', down);
     window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
@@ -395,4 +450,5 @@ export function createBadge({ canvas, section, slot, reduced, onReady, onFail }:
     });
     [front, back, band, bandBack, env].forEach(t => t.dispose()); pmrem.dispose(); renderer.dispose();
   };
+  return { dispose, listenMotion };
 }

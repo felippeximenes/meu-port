@@ -36,6 +36,8 @@ const T = {
     factLanguages:  { pt: 'Idiomas', en: 'Languages' },
     factBase:       { pt: 'Base', en: 'Based in' },
     downloadCV:    { pt: 'Baixar currículo', en: 'Download resume' },
+    shakeAsk:      { pt: 'Ativar e sacudir o celular', en: 'Turn on and shake your phone' },
+    shakeHint:     { pt: 'Sacuda o celular', en: 'Shake your phone' },
     city:          { pt: 'Rio de Janeiro, Brasil', en: 'Rio de Janeiro, Brazil' },
   },
   projects: {
@@ -96,7 +98,7 @@ export function useT() {
       languages: p(T.sobre.languages),
       factRole: p(T.sobre.factRole), factFocus: p(T.sobre.factFocus), factExperience: p(T.sobre.factExperience),
       factLanguages: p(T.sobre.factLanguages), factBase: p(T.sobre.factBase),
-      downloadCV: p(T.sobre.downloadCV), city: p(T.sobre.city),
+      downloadCV: p(T.sobre.downloadCV), shakeAsk: p(T.sobre.shakeAsk), shakeHint: p(T.sobre.shakeHint), city: p(T.sobre.city),
     },
     projects:   { label: p(T.projects.label), heading: p(T.projects.heading), count: p(T.projects.count), open: p(T.projects.open), details: p(T.projects.details), close: p(T.projects.close), screen: p(T.projects.screen), ghost: p(T.projects.ghost), viewAll: p(T.projects.viewAll) },
     services:   { label: p(T.services.label), headingNormal: p(T.services.headingNormal), available: p(T.services.available) },

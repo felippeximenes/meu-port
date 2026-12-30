@@ -16,12 +16,35 @@ function DownloadIcon() {
   );
 }
 
+type MotionAsk = { requestPermission?: () => Promise<'granted' | 'denied'> };
+
+function ShakeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <rect x="8" y="4" width="8" height="16" rx="2" />
+      <path d="M4.5 9v6M1.5 10.5v3M19.5 9v6M22.5 10.5v3" />
+    </svg>
+  );
+}
+
 /* Crachá 3D: canvas do tamanho da seção inteira, por cima do texto mas sem
    bloquear cliques. A imagem da arte só aparece se o navegador não tiver WebGL. */
 function Badge({ section }: { section: React.RefObject<HTMLElement> }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const slotRef = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
+  /* Sacudir, só em tela de toque. Se o sensor já responde (Android), aparece só a
+     dica ("hint"); se está bloqueado (iPhone), um botão pede a permissão ("ask"). */
+  const [shake, setShake] = useState<'off' | 'ask' | 'hint'>('off');
+  const t = useT().sobre;
+
+  const allow = async () => {
+    try {
+      await (DeviceMotionEvent as unknown as MotionAsk).requestPermission?.();
+    } catch { /* recusado: o crachá segue funcionando no toque */ }
+    /* com a permissão, o sensor começa a responder e troca o botão pela dica */
+    setShake(s => (s === 'ask' ? 'off' : s));
+  };
 
   useEffect(() => {
     const sec = section.current, canvas = canvasRef.current, slot = slotRef.current;
@@ -33,7 +56,13 @@ function Badge({ section }: { section: React.RefObject<HTMLElement> }) {
       import('./badgeScene').then(({ createBadge }) => {
         if (dead) return;
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        dispose = createBadge({ canvas, section: sec, slot, reduced, onReady: () => setState('ready'), onFail: () => setState('failed') });
+        const scene = createBadge({ canvas, section: sec, slot, reduced, onReady: () => setState('ready'), onFail: () => setState('failed') });
+        dispose = scene.dispose;
+        const touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+        if (!touch || reduced || typeof DeviceMotionEvent === 'undefined') return;
+        let live = false;
+        scene.listenMotion(() => { live = true; setShake('hint'); }, () => { window.setTimeout(() => setShake('off'), 900); });
+        if ((DeviceMotionEvent as unknown as MotionAsk).requestPermission) window.setTimeout(() => { if (!live && !dead) setShake('ask'); }, 1500);
       }).catch(() => { if (!dead) setState('failed'); });
     };
     if (document.readyState === 'complete') start();
@@ -46,6 +75,8 @@ function Badge({ section }: { section: React.RefObject<HTMLElement> }) {
       <div ref={slotRef} className="sobre-badge-slot" role="img" aria-label="Felippe Ximenes, Full-Stack & AI Engineer">
         {state === 'failed' && <img src="/cracha/frente.webp" alt="" />}
       </div>
+      {state === 'ready' && shake === 'ask' && <button type="button" className="sobre-shake" onClick={allow}><ShakeIcon />{t.shakeAsk}</button>}
+      {state === 'ready' && shake === 'hint' && <p className="sobre-shake"><ShakeIcon />{t.shakeHint}</p>}
       <canvas ref={canvasRef} className="sobre-badge-canvas" aria-hidden="true" style={{ visibility: state === 'ready' ? 'visible' : 'hidden' }} />
     </>
   );
