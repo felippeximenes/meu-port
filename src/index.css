@@ -236,11 +236,10 @@ button, a[data-cta] { transition: transform 160ms var(--ease-out), color 200ms e
 
 .sobre-shake {
   grid-area: badge; align-self: end; justify-self: center; z-index: 3; margin: 0 0 -10px;
-  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px;
-  border: 1px solid #dedce1; border-radius: 22px; background: #fff; color: #161616; font: 600 14px/1 var(--grot); letter-spacing: -0.01em; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px;
+  color: #6b6a6d; font: 500 14px/1 var(--grot); letter-spacing: -0.01em; white-space: nowrap; user-select: none; -webkit-user-select: none;
   animation: shakeIn 500ms var(--ease-out) both;
 }
-button.sobre-shake { border-color: #161616; background: #161616; color: #fff; cursor: pointer; }
 .sobre-shake svg { animation: shakeIcon 2.4s ease-in-out infinite; }
 @keyframes shakeIn { from { opacity: 0; transform: translateY(8px); } }
 @keyframes shakeIcon { 0%, 60%, 100% { transform: none; } 66%, 78% { transform: rotate(-14deg); } 72%, 84% { transform: rotate(14deg); } }

@@ -36,7 +36,7 @@ const T = {
     factLanguages:  { pt: 'Idiomas', en: 'Languages' },
     factBase:       { pt: 'Base', en: 'Based in' },
     downloadCV:    { pt: 'Baixar currículo', en: 'Download resume' },
-    shakeAsk:      { pt: 'Ativar e sacudir o celular', en: 'Turn on and shake your phone' },
+    shakeAsk:      { pt: 'Toque no crachá e sacuda', en: 'Tap the badge and shake' },
     shakeHint:     { pt: 'Sacuda o celular', en: 'Shake your phone' },
     city:          { pt: 'Rio de Janeiro, Brasil', en: 'Rio de Janeiro, Brazil' },
   },

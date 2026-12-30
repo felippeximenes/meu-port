@@ -6,6 +6,7 @@ import { useReveal } from '../hooks/useReveal';
 import { useGhostParallax } from '../hooks/useGhostParallax';
 import { useMagnetic } from '../hooks/useMagnetic';
 import SplitHeading from './SplitHeading';
+import type { Badge as BadgeScene } from './badgeScene';
 
 function DownloadIcon() {
   return (
@@ -34,40 +35,48 @@ function Badge({ section }: { section: React.RefObject<HTMLElement> }) {
   const slotRef = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   /* Sacudir, só em tela de toque. Se o sensor já responde (Android), aparece só a
-     dica ("hint"); se está bloqueado (iPhone), um botão pede a permissão ("ask"). */
+     dica ("hint"); se está bloqueado (iPhone), a permissão é pedida quando a pessoa
+     toca no crachá ("ask"), porque o sistema exige um toque. */
   const [shake, setShake] = useState<'off' | 'ask' | 'hint'>('off');
   const t = useT().sobre;
-
-  const allow = async () => {
-    try {
-      await (DeviceMotionEvent as unknown as MotionAsk).requestPermission?.();
-    } catch { /* recusado: o crachá segue funcionando no toque */ }
-    /* com a permissão, o sensor começa a responder e troca o botão pela dica */
-    setShake(s => (s === 'ask' ? 'off' : s));
-  };
 
   useEffect(() => {
     const sec = section.current, canvas = canvasRef.current, slot = slotRef.current;
     if (!sec || !canvas || !slot) return;
     let dispose: (() => void) | undefined, dead = false;
+    let scene: BadgeScene | undefined;
+    const ask = async (e: MouseEvent) => {
+      const el = e.target as Element;
+      if (el.closest('a, button') || !(scene?.tapped(e) || el.closest('.sobre-shake'))) return;
+      sec.removeEventListener('click', ask);
+      try {
+        await (DeviceMotionEvent as unknown as MotionAsk).requestPermission?.();
+      } catch { /* recusado: o crachá segue funcionando no toque */ }
+      /* com a permissão, o sensor começa a responder e a dica muda para "sacuda" */
+      if (!dead) setShake(s => (s === 'ask' ? 'off' : s));
+    };
     // carrega logo depois da página, para já estar pendurado quando a seção aparecer
     const start = () => {
       if (dead) return;
       import('./badgeScene').then(({ createBadge }) => {
         if (dead) return;
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const scene = createBadge({ canvas, section: sec, slot, reduced, onReady: () => setState('ready'), onFail: () => setState('failed') });
+        scene = createBadge({ canvas, section: sec, slot, reduced, onReady: () => setState('ready'), onFail: () => setState('failed') });
         dispose = scene.dispose;
         const touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
         if (!touch || reduced || typeof DeviceMotionEvent === 'undefined') return;
         let live = false;
         scene.listenMotion(() => { live = true; setShake('hint'); }, () => { window.setTimeout(() => setShake('off'), 900); });
-        if ((DeviceMotionEvent as unknown as MotionAsk).requestPermission) window.setTimeout(() => { if (!live && !dead) setShake('ask'); }, 1500);
+        if ((DeviceMotionEvent as unknown as MotionAsk).requestPermission) window.setTimeout(() => {
+          if (live || dead) return;
+          setShake('ask');
+          sec.addEventListener('click', ask);
+        }, 1500);
       }).catch(() => { if (!dead) setState('failed'); });
     };
     if (document.readyState === 'complete') start();
     else window.addEventListener('load', start, { once: true });
-    return () => { dead = true; window.removeEventListener('load', start); dispose?.(); };
+    return () => { dead = true; window.removeEventListener('load', start); sec.removeEventListener('click', ask); dispose?.(); };
   }, [section]);
 
   return (
@@ -75,8 +84,7 @@ function Badge({ section }: { section: React.RefObject<HTMLElement> }) {
       <div ref={slotRef} className="sobre-badge-slot" role="img" aria-label="Felippe Ximenes, Full-Stack & AI Engineer">
         {state === 'failed' && <img src="/cracha/frente.webp" alt="" />}
       </div>
-      {state === 'ready' && shake === 'ask' && <button type="button" className="sobre-shake" onClick={allow}><ShakeIcon />{t.shakeAsk}</button>}
-      {state === 'ready' && shake === 'hint' && <p className="sobre-shake"><ShakeIcon />{t.shakeHint}</p>}
+      {state === 'ready' && shake !== 'off' && <p className="sobre-shake"><ShakeIcon />{shake === 'ask' ? t.shakeAsk : t.shakeHint}</p>}
       <canvas ref={canvasRef} className="sobre-badge-canvas" aria-hidden="true" style={{ visibility: state === 'ready' ? 'visible' : 'hidden' }} />
     </>
   );

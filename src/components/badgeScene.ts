@@ -32,6 +32,8 @@ export interface Badge {
   dispose: () => void;
   /* liga o sensor do celular; onSensor avisa que ele responde, onShake a primeira sacudida */
   listenMotion: (onSensor: () => void, onShake: () => void) => void;
+  /* o toque caiu no crachá? Usado para pedir a permissão do sensor, sem virar o cartão */
+  tapped: (e: MouseEvent) => boolean;
 }
 
 export function createBadge({ canvas, section, slot, reduced, onReady, onFail }: BadgeOptions): Badge {
@@ -229,7 +231,8 @@ export function createBadge({ canvas, section, slot, reduced, onReady, onFail }:
   const local = new THREE.Vector3(), target = new THREE.Vector3(), prev = new THREE.Vector3(), cur = new THREE.Vector3();
   let grab: number[] | null = null, moved = 0, face = 1, last = 0, hover = false;
   const wind = new THREE.Vector2();
-  const hit = (e: PointerEvent) => {
+  let flippedAt = -1e4;
+  const hit = (e: MouseEvent) => {
     const r = canvas.getBoundingClientRect();
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2);
     ray.setFromCamera(ndc, camera);
@@ -284,7 +287,7 @@ export function createBadge({ canvas, section, slot, reduced, onReady, onFail }:
   };
   const up = () => {
     if (!grab) return;
-    if (moved < 0.06) face *= -1;                 // clique: mostra o outro lado
+    if (moved < 0.06) { face *= -1; flippedAt = performance.now(); }   // clique: mostra o outro lado
     grab = null; cursor(hover ? 'grab' : '');
   };
   // o arraste não pode selecionar texto nem abrir links que estejam atrás do crachá
@@ -438,6 +441,13 @@ export function createBadge({ canvas, section, slot, reduced, onReady, onFail }:
     window.addEventListener('devicemotion', onMotion);
   };
 
+  const tapped = (e: MouseEvent) => {
+    const recent = performance.now() - flippedAt < 500;
+    if (!recent && !hit(e)) return false;
+    if (recent) { face *= -1; flippedAt = -1e4; }
+    return true;
+  };
+
   const dispose = () => {
     window.removeEventListener('devicemotion', onMotion);
     disposed = true; cancelAnimationFrame(raf); io.disconnect(); enter.disconnect(); ro.disconnect();
@@ -450,5 +460,5 @@ export function createBadge({ canvas, section, slot, reduced, onReady, onFail }:
     });
     [front, back, band, bandBack, env].forEach(t => t.dispose()); pmrem.dispose(); renderer.dispose();
   };
-  return { dispose, listenMotion };
+  return { dispose, listenMotion, tapped };
 }
