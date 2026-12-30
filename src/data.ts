@@ -204,11 +204,11 @@ export const experiences: Record<Lang, Experience[]> = {
     {
       company: 'Neocoder', role: 'Desenvolvedor Web',
       period: 'Desde Abr 2026', current: true, year: '2026',
-      chips: ['n8n', 'Make.com', 'Pipedrive', 'Uptime'],
+      chips: ['n8n', 'Make.com', 'Pipedrive', 'Meta Lead Ads', 'GA4', 'WordPress · Oxygen', 'Uptime'],
       highlights: [
-        'Automações com agentes de IA via n8n conectadas diretamente aos fluxos internos da empresa',
-        'Dashboards automáticos no Notion via Make.com e integração CRM Pipedrive para visibilidade em tempo real',
-        'Monitoramento de uptime e alertas proativos para aplicações em produção',
+        'Integração do Meta Lead Ads com o Pipedrive via Make.com: captura de leads dos anúncios de 0% para 100%, com campanha e anúncio atribuídos',
+        'Edição de páginas em WordPress com Oxygen e leads das landing pages direto no CRM, com UTM, GA4, validação de CNPJ e teste A/B',
+        'Automações com agentes de IA via n8n nos fluxos internos da empresa, dashboards em tempo real no Notion, monitoramento de uptime e alertas proativos',
       ],
     },
     {
@@ -224,11 +224,11 @@ export const experiences: Record<Lang, Experience[]> = {
     {
       company: 'Freelancer', role: 'Desenvolvedor Full Stack',
       period: 'Jun 2024 a Nov 2025', year: '2024',
-      chips: ['React', 'Netlify Functions', 'Pipedrive', 'GTM · GA4'],
+      chips: ['React', 'Cloudflare · DNS', 'Pipedrive', 'GTM · GA4'],
       highlights: [
         'Criação de sites e aplicações responsivas do zero para clientes de pequenas empresas',
-        'Integração CRM Pipedrive via Netlify Functions: leads do site criados automaticamente como negócios no CRM',
-        'Deploy automatizado com Netlify CI/CD, gestão de variáveis de ambiente e estratégia de branches',
+        'Integração com o CRM Pipedrive: leads do site criados automaticamente como negócios no CRM',
+        'Deploy na Cloudflare, com configuração de domínios e de todos os registros DNS, variáveis de ambiente e estratégia de branches',
       ],
     },
     {
@@ -245,11 +245,11 @@ export const experiences: Record<Lang, Experience[]> = {
     {
       company: 'Neocoder', role: 'Web Developer',
       period: 'Since Apr 2026', current: true, year: '2026',
-      chips: ['n8n', 'Make.com', 'Pipedrive', 'Uptime'],
+      chips: ['n8n', 'Make.com', 'Pipedrive', 'Meta Lead Ads', 'GA4', 'WordPress · Oxygen', 'Uptime'],
       highlights: [
-        'AI agent automations via n8n connected directly to internal company workflows',
-        'Automated Notion dashboards via Make.com and Pipedrive CRM integration for real-time visibility',
-        'Uptime monitoring and proactive alerts for production applications',
+        'Connected Meta Lead Ads to Pipedrive via Make.com: ad-form lead capture from 0% to 100%, with campaign and ad attribution',
+        'WordPress page editing with Oxygen and landing-page leads routed straight to the CRM, with UTM, GA4, CNPJ validation and A/B testing',
+        'AI agent automations via n8n in internal company workflows, real-time Notion dashboards, uptime monitoring and proactive alerts',
       ],
     },
     {
@@ -265,11 +265,11 @@ export const experiences: Record<Lang, Experience[]> = {
     {
       company: 'Freelancer', role: 'Full Stack Developer',
       period: 'Jun 2024 to Nov 2025', year: '2024',
-      chips: ['React', 'Netlify Functions', 'Pipedrive', 'GTM · GA4'],
+      chips: ['React', 'Cloudflare · DNS', 'Pipedrive', 'GTM · GA4'],
       highlights: [
         'Built responsive sites and applications from scratch for small business clients',
-        'Pipedrive CRM integration via Netlify Functions: site leads automatically created as CRM deals',
-        'Automated deploy with Netlify CI/CD, environment variable management, and branching strategy',
+        'Pipedrive CRM integration: site leads automatically created as CRM deals',
+        'Deploys on Cloudflare, including domain setup and all DNS records, environment variables, and branching strategy',
       ],
     },
     {
